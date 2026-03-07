@@ -4,7 +4,7 @@ lab_1b.py
 This is a script that implements a simple calculator. It takes two numbers and an operation,
 then performs the operation and returns the result. 
 
-The script asks the user to input the numbers and the operation to be performed,
+The script asks the user to input the numbers and the operation to be performed, 
 and prints the result to the terminal window.
 
 """
@@ -42,14 +42,33 @@ def main():
     print(f"===== Simple Calculator =====")
 
     # Ask the user for sample input    
-    num1 = float(input("Enter the first number: "))
-    num2 = float(input("Enter the second number: "))
-    operation = input("Enter the operation (add, subtract, multiply, divide): ").strip().lower()
 
-    # Perform the calculation and display the result
-    result = simple_calculator(operation, num1, num2)
-    print(f"The result of {operation}ing {num1} and {num2} is: {result}")
+    while True:
+        num1 = input("Enter the first number: ")
+        try:
+            valid_num1 = float(num1)
+            break
+        except ValueError:
+            print("Invalid number. Please try again.")
+    
+    while True:
+        num2 = input("Enter the second number: ")
+        try:
+            valid_num2 = float(num2)
+            break
+        except ValueError:
+            print("Invalid number. Please try again.")
 
+    while True:
+        operation = input("Enter the operation (add, subtract, multiply, divide): ").strip().lower()
+        if not operation in ("add", "subtract", "multiply", "divide"):
+            print("Unrecognized operation.")
+            continue
+        else:
+            # Perform the calculation and display the result
+            result = simple_calculator(operation, valid_num1, valid_num2)
+            break
 
+    print(f"The result of {operation}ing {valid_num1} and {valid_num2} is: {result}")
 if __name__ == "__main__":
     main()
